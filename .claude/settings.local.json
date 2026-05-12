@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "PowerShell($mvn = \"C:\\\\Program Files\\\\Apache NetBeans\\\\java\\\\maven\\\\bin\\\\mvn.cmd\"; cd \"C:\\\\Users\\\\Usuario\\\\OneDrive\\\\Documentos\\\\NetBeansProjects\\\\ParkSmart\"; & $mvn clean package -DskipTests 2>&1)",
-      "PowerShell($hash = [System.Security.Cryptography.SHA256]::Create\\(\\); $bytes = [System.Text.Encoding]::UTF8.GetBytes\\(\"admin123\"\\); $hashBytes = $hash.ComputeHash\\($bytes\\); [System.BitConverter]::ToString\\($hashBytes\\).Replace\\(\"-\", \"\"\\).ToLower\\(\\))"
-    ]
-  }
-}

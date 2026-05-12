@@ -1,9 +1,8 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
 <%
-    com.nisacasa.parksmart.model.Usuario __u =
-        (com.nisacasa.parksmart.model.Usuario) session.getAttribute("usuario");
+    // __ctx ya está declarado por el JSP que incluye este archivo
+    com.nisacasa.parksmart.Usuario __u =
+        (com.nisacasa.parksmart.Usuario) session.getAttribute("usuario");
     boolean __isAdmin = (__u != null && __u.isAdmin());
-    String __ctx = request.getContextPath();
     String __uri = request.getRequestURI();
     // helper to mark active link
     java.util.function.Function<String,String> active = path ->
@@ -57,8 +56,8 @@
             <li><a class="dropdown-item" href="<%= __ctx %>/admin/tarifas">
               <i class="bi bi-currency-dollar me-2"></i>Tarifas
             </a></li>
-            <li><a class="dropdown-item" href="<%= __ctx %>/admin/reporte">
-              <i class="bi bi-file-earmark-text me-2"></i>Reporte
+            <li><a class="dropdown-item" href="<%= __ctx %>/admin/historial">
+              <i class="bi bi-clock-history me-2"></i>Historial
             </a></li>
             <li><a class="dropdown-item" href="<%= __ctx %>/admin/usuarios">
               <i class="bi bi-people me-2"></i>Usuarios

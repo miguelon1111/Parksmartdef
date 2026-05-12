@@ -7,7 +7,7 @@
   <title>ParkSmart — Iniciar sesión</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="${pageContext.request.contextPath}/css/parksmart.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/css/parksmart.css" rel="stylesheet">
 </head>
 <body>
 <div class="ps-auth-wrap">
@@ -30,7 +30,7 @@
     </div>
     <% } %>
 
-    <form method="post" action="${pageContext.request.contextPath}/login">
+    <form method="post" action="<%= request.getContextPath() %>/login">
       <div class="mb-3">
         <label class="form-label">Usuario</label>
         <div class="input-group">
@@ -51,7 +51,7 @@
         <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
       </button>
       <div class="text-center" style="font-size:.82rem;">
-        <a href="${pageContext.request.contextPath}/registro"
+        <a href="<%= request.getContextPath() %>/registro"
            style="color:var(--text-secondary);text-decoration:none;">
           ¿No tienes cuenta?
           <span style="color:var(--blue);">Regístrate como operador</span>

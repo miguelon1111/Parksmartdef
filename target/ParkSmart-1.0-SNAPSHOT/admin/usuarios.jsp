@@ -1,5 +1,14 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html;charset=UTF-8"%>
+<%@page import="com.nisacasa.parksmart.Usuario"%>
+<%@page import="java.util.List"%>
+<%
+    String __ctx     = request.getContextPath();
+    String errorMsg  = (String) request.getAttribute("error");
+    String exitoMsg  = (String) request.getAttribute("exito");
+    List<Usuario> usuarios = (List<Usuario>) request.getAttribute("usuarios");
+    String currentUser = (session.getAttribute("usuario") != null)
+            ? ((Usuario) session.getAttribute("usuario")).getUsername() : "";
+%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,19 +17,19 @@
     <title>ParkSmart — Gestión de Usuarios</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="${pageContext.request.contextPath}/css/parksmart.css" rel="stylesheet">
+    <link href="<%= __ctx %>/css/parksmart.css" rel="stylesheet">
 </head>
 <body>
 <%@ include file="/WEB-INF/includes/navbar.jsp" %>
 <div class="container py-4">
     <h2 class="mb-4"><i class="bi bi-people me-2 text-light"></i>Gestión de Usuarios</h2>
 
-    <c:if test="${not empty error}">
-        <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>${error}</div>
-    </c:if>
-    <c:if test="${not empty exito}">
-        <div class="alert alert-success"><i class="bi bi-check-circle-fill me-1"></i>${exito}</div>
-    </c:if>
+    <% if (errorMsg != null) { %>
+    <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i><%= errorMsg %></div>
+    <% } %>
+    <% if (exitoMsg != null) { %>
+    <div class="alert alert-success"><i class="bi bi-check-circle-fill me-1"></i><%= exitoMsg %></div>
+    <% } %>
 
     <div class="row g-4">
         <!-- Lista de usuarios -->
@@ -38,31 +47,29 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <c:forEach var="u" items="${usuarios}">
+                            <% if (usuarios != null) { for (Usuario u : usuarios) { %>
                             <tr>
-                                <td class="fw-bold">${u.username}</td>
-                                <td>${u.nombre}</td>
+                                <td class="fw-bold"><%= u.getUsername() %></td>
+                                <td><%= u.getNombre() %></td>
                                 <td>
-                                    <span class="badge ${u.admin ? 'bg-danger' : 'bg-primary'}">
-                                        ${u.rolLabel}
+                                    <span class="badge <%= u.isAdmin() ? "bg-danger" : "bg-primary" %>">
+                                        <%= u.getRolLabel() %>
                                     </span>
                                 </td>
                                 <td>
-                                    <c:set var="currentUser" value="${sessionScope.usuario.username}" />
-                                    <c:if test="${u.username != currentUser}">
-                                        <form method="post"
-                                              action="${pageContext.request.contextPath}/admin/usuarios"
-                                              onsubmit="return confirm('¿Eliminar usuario ${u.username}?')">
-                                            <input type="hidden" name="accion" value="eliminar">
-                                            <input type="hidden" name="username" value="${u.username}">
-                                            <button type="submit" class="btn btn-outline-danger btn-sm">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
-                                    </c:if>
+                                    <% if (!u.getUsername().equals(currentUser)) { %>
+                                    <form method="post" action="<%= __ctx %>/admin/usuarios"
+                                          onsubmit="return confirm('¿Eliminar usuario <%= u.getUsername() %>?')">
+                                        <input type="hidden" name="accion" value="eliminar">
+                                        <input type="hidden" name="username" value="<%= u.getUsername() %>">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                    <% } %>
                                 </td>
                             </tr>
-                            </c:forEach>
+                            <% } } %>
                         </tbody>
                     </table>
                 </div>
@@ -74,7 +81,7 @@
             <div class="card bg-secondary bg-opacity-10 border-secondary">
                 <div class="card-header"><h5 class="mb-0"><i class="bi bi-person-plus me-1"></i>Crear Usuario</h5></div>
                 <div class="card-body">
-                    <form method="post" action="${pageContext.request.contextPath}/admin/usuarios">
+                    <form method="post" action="<%= __ctx %>/admin/usuarios">
                         <input type="hidden" name="accion" value="crear">
                         <div class="mb-3">
                             <label class="form-label">Nombre de usuario</label>

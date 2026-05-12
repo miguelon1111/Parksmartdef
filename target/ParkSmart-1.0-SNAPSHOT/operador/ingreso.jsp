@@ -1,5 +1,11 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html;charset=UTF-8"%>
+<%@page import="com.nisacasa.parksmart.Vehiculo"%>
+<%
+    String __ctx    = request.getContextPath();
+    String errorMsg = (String)  request.getAttribute("error");
+    String mensaje  = (String)  request.getAttribute("mensaje");
+    Vehiculo v      = (Vehiculo) request.getAttribute("vehiculo");
+%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,7 +14,7 @@
     <title>ParkSmart — Ingreso Normal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="${pageContext.request.contextPath}/css/parksmart.css" rel="stylesheet">
+    <link href="<%= __ctx %>/css/parksmart.css" rel="stylesheet">
 </head>
 <body>
 <%@ include file="/WEB-INF/includes/navbar.jsp" %>
@@ -16,27 +22,27 @@
     <h2 class="mb-1"><i class="bi bi-car-front me-2 text-primary"></i>Ingreso Normal</h2>
     <p class="text-secondary mb-4">Inserta el vehículo <strong>al final</strong> de la lista — RF1</p>
 
-    <c:if test="${not empty error}">
-        <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>${error}</div>
-    </c:if>
+    <% if (errorMsg != null) { %>
+    <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i><%= errorMsg %></div>
+    <% } %>
 
-    <c:if test="${not empty mensaje}">
-        <div class="alert alert-success">
-            <i class="bi bi-check-circle-fill me-1"></i>${mensaje}
-            <c:if test="${not empty vehiculo}">
-                <div class="mt-2 small">
-                    <strong>Placa:</strong> ${vehiculo.placa} &nbsp;|&nbsp;
-                    <strong>Tipo:</strong> ${vehiculo.tipoLabel} &nbsp;|&nbsp;
-                    <strong>Espacio:</strong> ${vehiculo.espacioAsignado} &nbsp;|&nbsp;
-                    <strong>Ingreso:</strong> ${vehiculo.horaIngresoFormateada}
-                </div>
-            </c:if>
+    <% if (mensaje != null) { %>
+    <div class="alert alert-success">
+        <i class="bi bi-check-circle-fill me-1"></i><%= mensaje %>
+        <% if (v != null) { %>
+        <div class="mt-2 small">
+            <strong>Placa:</strong> <%= v.getPlaca() %> &nbsp;|&nbsp;
+            <strong>Tipo:</strong> <%= v.getTipoLabel() %> &nbsp;|&nbsp;
+            <strong>Espacio:</strong> <%= v.getEspacioAsignado() %> &nbsp;|&nbsp;
+            <strong>Ingreso:</strong> <%= v.getHoraIngresoFormateada() %>
         </div>
-    </c:if>
+        <% } %>
+    </div>
+    <% } %>
 
     <div class="card bg-secondary bg-opacity-10 border-secondary">
         <div class="card-body">
-            <form method="post" action="${pageContext.request.contextPath}/operador/vehiculo">
+            <form method="post" action="<%= __ctx %>/operador/vehiculo">
                 <input type="hidden" name="action" value="normal">
                 <div class="mb-3">
                     <label class="form-label">Placa <span class="text-danger">*</span></label>
@@ -65,8 +71,7 @@
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-plus-circle me-1"></i>Registrar Ingreso
                     </button>
-                    <a href="${pageContext.request.contextPath}/operador/dashboard"
-                       class="btn btn-outline-secondary">Cancelar</a>
+                    <a href="<%= __ctx %>/operador/dashboard" class="btn btn-outline-secondary">Cancelar</a>
                 </div>
             </form>
         </div>

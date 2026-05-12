@@ -1,5 +1,17 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html;charset=UTF-8"%>
+<%@page import="com.nisacasa.parksmart.Usuario"%>
+<%
+    String __ctx = request.getContextPath();
+    Usuario __usr = (Usuario) session.getAttribute("usuario");
+    int totalActivos  = request.getAttribute("totalActivos")  != null ? (Integer) request.getAttribute("totalActivos")  : 0;
+    int capacidad     = request.getAttribute("capacidad")     != null ? (Integer) request.getAttribute("capacidad")     : 50;
+    int totalHistorial= request.getAttribute("totalHistorial")!= null ? (Integer) request.getAttribute("totalHistorial"): 0;
+    int espaciosLibres = capacidad - totalActivos;
+    int pct = capacidad > 0 ? (int) Math.round((totalActivos * 100.0) / capacidad) : 0;
+    String barColor = pct >= 90 ? "#ef4444" : pct >= 70 ? "#f59e0b" : "#10b981";
+    String primerNombre = (__usr != null && __usr.getNombre() != null)
+            ? __usr.getNombre().split(" ")[0] : "operador";
+%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,7 +20,7 @@
   <title>ParkSmart — Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="${pageContext.request.contextPath}/css/parksmart.css" rel="stylesheet">
+  <link href="<%= __ctx %>/css/parksmart.css" rel="stylesheet">
 </head>
 <body>
 <%@ include file="/WEB-INF/includes/navbar.jsp" %>
@@ -17,19 +29,15 @@
   <!-- Header -->
   <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-3">
     <div>
-      <h1 class="ps-page-title">
-        Buenas,
-        <% com.nisacasa.parksmart.model.Usuario __usr = (com.nisacasa.parksmart.model.Usuario) session.getAttribute("usuario"); %>
-        <%= __usr != null ? __usr.getNombre().split(" ")[0] : "operador" %> 👋
-      </h1>
+      <h1 class="ps-page-title">Buenas, <%= primerNombre %> 👋</h1>
       <p class="ps-page-sub">Panel de operaciones · ParkSmart</p>
     </div>
     <div class="d-flex gap-2">
-      <a href="${pageContext.request.contextPath}/operador/vehiculo"
+      <a href="<%= __ctx %>/operador/vehiculo"
          class="btn btn-primary btn-sm d-flex align-items-center gap-1">
         <i class="bi bi-plus-lg"></i> Registrar ingreso
       </a>
-      <a href="${pageContext.request.contextPath}/operador/salida"
+      <a href="<%= __ctx %>/operador/salida"
          class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1">
         <i class="bi bi-arrow-right-circle"></i> Salida
       </a>
@@ -41,28 +49,28 @@
     <div class="col-6 col-md-3">
       <div class="ps-stat ps-stat--blue">
         <div class="ps-stat__icon"><i class="bi bi-car-front-fill"></i></div>
-        <div class="ps-stat__value">${totalActivos}</div>
+        <div class="ps-stat__value"><%= totalActivos %></div>
         <div class="ps-stat__label">Vehículos activos</div>
       </div>
     </div>
     <div class="col-6 col-md-3">
       <div class="ps-stat ps-stat--green">
         <div class="ps-stat__icon"><i class="bi bi-p-square-fill"></i></div>
-        <div class="ps-stat__value">${capacidad - totalActivos}</div>
+        <div class="ps-stat__value"><%= espaciosLibres %></div>
         <div class="ps-stat__label">Espacios libres</div>
       </div>
     </div>
     <div class="col-6 col-md-3">
       <div class="ps-stat ps-stat--amber">
         <div class="ps-stat__icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
-        <div class="ps-stat__value">${capacidad}</div>
+        <div class="ps-stat__value"><%= capacidad %></div>
         <div class="ps-stat__label">Capacidad total</div>
       </div>
     </div>
     <div class="col-6 col-md-3">
       <div class="ps-stat ps-stat--cyan">
         <div class="ps-stat__icon"><i class="bi bi-check2-all"></i></div>
-        <div class="ps-stat__value">${totalHistorial}</div>
+        <div class="ps-stat__value"><%= totalHistorial %></div>
         <div class="ps-stat__label">Atendidos en total</div>
       </div>
     </div>
@@ -72,20 +80,9 @@
   <div class="ps-capacity mb-4">
     <div class="d-flex justify-content-between align-items-center mb-1">
       <span style="font-size:.82rem;font-weight:600;color:var(--text-secondary);">Ocupación del parqueadero</span>
-      <span style="font-size:.82rem;color:var(--text-secondary);">${totalActivos} / ${capacidad}</span>
+      <span style="font-size:.82rem;color:var(--text-secondary);"><%= totalActivos %> / <%= capacidad %></span>
     </div>
     <div class="ps-capacity__bar">
-      <%
-        Object tA = request.getAttribute("totalActivos");
-        Object cap = request.getAttribute("capacidad");
-        int pct = 0;
-        if (tA != null && cap != null) {
-          int total = Integer.parseInt(tA.toString());
-          int capac = Integer.parseInt(cap.toString());
-          pct = capac > 0 ? (int) Math.round((total * 100.0) / capac) : 0;
-        }
-        String barColor = pct >= 90 ? "#ef4444" : pct >= 70 ? "#f59e0b" : "#10b981";
-      %>
       <div class="ps-capacity__fill" style="width:<%= pct %>%;background:<%= barColor %>;"></div>
     </div>
     <div style="font-size:.72rem;color:var(--text-muted);margin-top:.4rem;"><%= pct %>% ocupado</div>
@@ -95,7 +92,7 @@
   <p class="ps-section-label">Accesos rápidos</p>
   <div class="row g-3">
     <div class="col-6 col-md-4">
-      <a href="${pageContext.request.contextPath}/operador/vehiculo" class="ps-action ps-action--blue">
+      <a href="<%= __ctx %>/operador/vehiculo" class="ps-action ps-action--blue">
         <div class="ps-action__icon"><i class="bi bi-car-front"></i></div>
         <div class="ps-action__title">Ingreso Normal</div>
         <div class="ps-action__sub">Insertar al final de la lista</div>
@@ -103,7 +100,7 @@
       </a>
     </div>
     <div class="col-6 col-md-4">
-      <a href="${pageContext.request.contextPath}/operador/vehiculo?action=prioritario" class="ps-action ps-action--red">
+      <a href="<%= __ctx %>/operador/vehiculo?action=prioritario" class="ps-action ps-action--red">
         <div class="ps-action__icon"><i class="bi bi-lightning-fill"></i></div>
         <div class="ps-action__title">Ingreso Prioritario</div>
         <div class="ps-action__sub">Insertar al inicio · emergencias / VIP</div>
@@ -111,7 +108,7 @@
       </a>
     </div>
     <div class="col-6 col-md-4">
-      <a href="${pageContext.request.contextPath}/operador/salida" class="ps-action ps-action--amber">
+      <a href="<%= __ctx %>/operador/salida" class="ps-action ps-action--amber">
         <div class="ps-action__icon"><i class="bi bi-arrow-right-circle-fill"></i></div>
         <div class="ps-action__title">Registrar Salida</div>
         <div class="ps-action__sub">Eliminar inicio o final</div>
@@ -119,7 +116,7 @@
       </a>
     </div>
     <div class="col-6 col-md-4">
-      <a href="${pageContext.request.contextPath}/operador/consulta" class="ps-action ps-action--cyan">
+      <a href="<%= __ctx %>/operador/consulta" class="ps-action ps-action--cyan">
         <div class="ps-action__icon"><i class="bi bi-table"></i></div>
         <div class="ps-action__title">Ver Activos</div>
         <div class="ps-action__sub">Recorrer lista cabeza → cola</div>
@@ -127,7 +124,7 @@
       </a>
     </div>
     <div class="col-6 col-md-4">
-      <a href="${pageContext.request.contextPath}/operador/buscar" class="ps-action ps-action--green">
+      <a href="<%= __ctx %>/operador/buscar" class="ps-action ps-action--green">
         <div class="ps-action__icon"><i class="bi bi-search"></i></div>
         <div class="ps-action__title">Buscar por Placa</div>
         <div class="ps-action__sub">Búsqueda lineal en la lista</div>
@@ -135,9 +132,9 @@
       </a>
     </div>
     <div class="col-6 col-md-4">
-      <a href="${pageContext.request.contextPath}/operador/consulta" class="ps-action ps-action--purple">
-        <div class="ps-action__icon"><i class="bi bi-arrow-left-right"></i></div>
-        <div class="ps-action__title">Historial Reciente</div>
+      <a href="<%= __ctx %>/operador/historial" class="ps-action ps-action--purple">
+        <div class="ps-action__icon"><i class="bi bi-clock-history"></i></div>
+        <div class="ps-action__title">Historial de Salidas</div>
         <div class="ps-action__sub">Recorrer lista cola → cabeza</div>
         <span class="ps-action__tag tag-purple">RF6 · O(n)</span>
       </a>

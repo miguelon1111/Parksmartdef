@@ -7,7 +7,7 @@
   <title>ParkSmart — Crear cuenta</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="${pageContext.request.contextPath}/css/parksmart.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/css/parksmart.css" rel="stylesheet">
 </head>
 <body>
 <div class="ps-auth-wrap">
@@ -26,7 +26,7 @@
     </div>
     <% } %>
 
-    <form method="post" action="${pageContext.request.contextPath}/registro">
+    <form method="post" action="<%= request.getContextPath() %>/registro">
       <div class="mb-3">
         <label class="form-label">Nombre de usuario</label>
         <div class="input-group">
@@ -63,7 +63,7 @@
         <i class="bi bi-person-plus-fill me-1"></i>Crear cuenta
       </button>
       <div class="text-center" style="font-size:.82rem;">
-        <a href="${pageContext.request.contextPath}/login"
+        <a href="<%= request.getContextPath() %>/login"
            style="color:var(--text-secondary);text-decoration:none;">
           <i class="bi bi-arrow-left me-1"></i>
           Ya tengo cuenta — <span style="color:var(--blue);">Iniciar sesión</span>
